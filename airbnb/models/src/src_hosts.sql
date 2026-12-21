@@ -1,4 +1,4 @@
-WITH raw_listing AS (
+WITH raw_hosts AS (
     select * from {{source('airbnb', 'hosts')}}
 )
 select 
