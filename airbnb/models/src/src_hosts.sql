@@ -1,5 +1,5 @@
-WITH raw_hosts as(
-select * from AIRBNB.RAW.RAW_HOSTS
+WITH raw_listing AS (
+    select * from {{source('airbnb', 'hosts')}}
 )
 select 
     id as host_id,

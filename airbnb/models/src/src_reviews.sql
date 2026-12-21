@@ -1,6 +1,6 @@
-    WITH raw_reviews AS(
-        SELECT * FROM AIRBNB.RAW.RAW_REVIEWS
-    )
+WITH raw_listing AS (
+    select * from {{source('airbnb', 'reviews')}}
+)
     SELECT
         listing_id,
         date as review_date,
