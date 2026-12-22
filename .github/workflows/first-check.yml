@@ -1,0 +1,16 @@
+name: First PR check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check for dbt_project.yml
+        run: test -f airbnb/dbt_project.yml
