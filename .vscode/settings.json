@@ -1,0 +1,12 @@
+{
+  "files.associations": {
+    "**/schema.yml": "yaml"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "yaml.format.enable": true
+}
