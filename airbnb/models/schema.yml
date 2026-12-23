@@ -83,3 +83,41 @@ models:
           - accepted_values:
               arguments:
                 values: ["positive", "neutral", "negative"]
+
+  - name: mart_room_stats
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: Room_Type
+        data_type: string
+        data_tests:
+          - not_null
+          - valid_string_length:
+              arguments:
+                min_len: 1
+                max_len: 500
+      - name: TotalRooms
+        data_type: integer
+        data_tests:
+          - not_null
+      - name: AvgPrice
+        data_type: NUMBER(10, 2)
+        data_tests:
+          - not_null
+      - name: AvgMinNights
+        data_type: NUMBER(10, 2)
+        data_tests:
+          - not_null
+      - name: SuperHostPct
+        data_type: NUMBER(5, 2)
+        data_tests:
+          - not_null
+          - value_in_range:
+              arguments:
+                value_min: 0
+                value_max: 1000
+      - name: NormalHostPct
+        data_type: NUMBER(5, 2)
+        data_tests:
+          - not_null
